@@ -1,6 +1,28 @@
 package Trees;
+import java.util.*;
 
 public class traversal {
+    private static void levelOrderRtoL(Node root){   // right to left
+        Queue<Node> q= new LinkedList<>();
+        if(root!=null) q.add(root);
+        while(q.size()>0){
+            Node temp= q.remove();
+            System.out.print(temp.val+" ");
+            if(temp.right!=null) q.add(temp.right);
+            if(temp.left!=null) q.add(temp.left);
+        }
+        System.out.println();
+    }
+    private static void levelOrderLtoR(Node root){   // left to right
+        Queue<Node> q= new LinkedList<>();
+        if(root!=null) q.add(root);
+        while(q.size()>0) {
+            Node temp = q.remove();
+            System.out.print(temp.val + " ");
+            if (temp.left != null) q.add(temp.left);
+            if (temp.right != null) q.add(temp.right);
+        }
+    }
     private static void preorder(Node root){
         if(root==null) return;
         System.out.print(root.val+" ");
@@ -46,6 +68,14 @@ public class traversal {
 
         System.out.print("postorder: ");
         postorder(a);
+        System.out.println();
+
+        System.out.print("Level Order left to right: ");
+        levelOrderLtoR(a);
+        System.out.println();
+
+        System.out.print("Level Order right to left: ");
+        levelOrderRtoL(a);
 
     }
 
